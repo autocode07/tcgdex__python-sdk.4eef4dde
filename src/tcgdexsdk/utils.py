@@ -46,8 +46,6 @@ def fetch_list(tcgdex, url: str, cls: Type[_T]) -> List[_T]:
     res = []
     if cls is None or not issubclass(cls, Model):
         return data
-    for item in data:
-        res.append(_from_dict(cls, item, tcgdex))
     return res
 
 
