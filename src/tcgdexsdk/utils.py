@@ -44,8 +44,6 @@ def fetch(tcgdex, url: str, cls: Type[_T]) -> Optional[_T]:
 def fetch_list(tcgdex, url: str, cls: Type[_T]) -> List[_T]:
     data = json.loads(_urlopen(url, time.monotonic() // (ttl * 60)))
     res = []
-    if cls is None or not issubclass(cls, Model):
-        return data
     for item in data:
         res.append(_from_dict(cls, item, tcgdex))
     return res
